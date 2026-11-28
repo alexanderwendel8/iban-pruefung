@@ -3,7 +3,7 @@
   "felder": {
     "erwartet": "Gesamtergebnis der Seite: gültig oder ungültig",
     "scheitert_an": "erster nicht bestandener Schritt: laenge, pruefziffer, struktur, bank oder null",
-    "bank": "nur bei bestandener Formatprüfung: Status im BIC-Verzeichnis (aktiv, entfernt, unbekannt, kein Verzeichnis), Schlüssel der Abfrage, Name und BIC"
+    "bank": "nur bei bestandener Formatprüfung: Status im BIC-Verzeichnis (aktiv, entfernt, unbekannt, kein Verzeichnis; „unbekannt, Verzeichnis unvollständig“ bleibt gültig), Schlüssel der Abfrage, Name und BIC"
   },
   "stand_bankdaten": "2026-11-28",
   "hinweis": "Die Formatprüfung (laenge, pruefziffer, struktur) testet web/pruefung.test.mjs gegen diese Datei. Die Angaben unter bank hängen vom Stand des BIC-Verzeichnisses ab und werden nicht automatisch geprüft.",
@@ -91,12 +91,14 @@
     {
       "iban": "NL91ABNA0417164300",
       "land": "NL",
-      "zweck": "offizielles Beispiel der Registry, Land ohne Bankverzeichnis",
+      "zweck": "offizielles Beispiel der Registry, Bankdaten abgeleitet",
       "erwartet": "gültig",
       "scheitert_an": null,
       "bank": {
-        "status": "kein Verzeichnis",
-        "schluessel": "ABNA"
+        "status": "aktiv",
+        "schluessel": "ABNA",
+        "name": "ABN AMRO Bank N.V.",
+        "bic": "ABNANL2AXXX"
       }
     },
     {
@@ -335,6 +337,106 @@
         "schluessel": "10901014",
         "name": "Erste Bank Polska Spółka Akcyjna",
         "bic": "WBKPPLPPXXX"
+      }
+    },
+    {
+      "iban": "LV48HABA0000435195001",
+      "land": "LV",
+      "zweck": "echte Bankleitzahl",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "HABA",
+        "name": "\"SWEDBANK\" AS",
+        "bic": "HABALV22XXX"
+      }
+    },
+    {
+      "iban": "LT697300011101001000",
+      "land": "LT",
+      "zweck": "echte Bankleitzahl",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "73000",
+        "name": "\"Swedbank\", AB",
+        "bic": "HABALT22"
+      }
+    },
+    {
+      "iban": "EE382200221020145685",
+      "land": "EE",
+      "zweck": "offizielles Beispiel der Registry, BIC von GLEIF",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "22",
+        "name": "Swedbank AS",
+        "bic": "HABAEE2XXXX"
+      }
+    },
+    {
+      "iban": "NL61INGB0417164300",
+      "land": "NL",
+      "zweck": "echte Bankleitzahl, Bankdaten abgeleitet",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "INGB",
+        "name": "ING Bank N.V.",
+        "bic": "INGBNL2AXXX"
+      }
+    },
+    {
+      "iban": "NL49ASNB0417164300",
+      "land": "NL",
+      "zweck": "echte Bankleitzahl, die im lückenhaften Verzeichnis fehlt",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "unbekannt, Verzeichnis unvollständig",
+        "schluessel": "ASNB"
+      }
+    },
+    {
+      "iban": "HR8723400091863000160",
+      "land": "HR",
+      "zweck": "echte Bankleitzahl",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "2340009",
+        "name": "PRIVREDNA BANKA ZAGREB d.d. Zagreb",
+        "bic": "PBZGHR2X"
+      }
+    },
+    {
+      "iban": "RO39BTRL1B31007593840000",
+      "land": "RO",
+      "zweck": "echte Bankleitzahl",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "BTRL",
+        "name": "Banca Transilvania S.A.",
+        "bic": "BTRLRO22XXX"
+      }
+    },
+    {
+      "iban": "RO49AAAA1B31007593840000",
+      "land": "RO",
+      "zweck": "offizielles Beispiel der Registry, Bankleitzahl erfunden, Verzeichnis lückenhaft",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "unbekannt, Verzeichnis unvollständig",
+        "schluessel": "AAAA"
       }
     }
   ]
