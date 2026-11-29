@@ -538,6 +538,54 @@
         "status": "unbekannt",
         "schluessel": "007"
       }
+    },
+    {
+      "iban": "MC8011999000010123456789030",
+      "land": "MC",
+      "zweck": "echte Bankleitzahl, BIC von GLEIF",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "11999",
+        "name": "UBS (Monaco) S.A.",
+        "bic": "UBSWMCMXXXX"
+      }
+    },
+    {
+      "iban": "MC5811222000010123456789030",
+      "land": "MC",
+      "zweck": "offizielles Beispiel der Registry, Bankleitzahl fehlt im lückenhaften Verzeichnis",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "unbekannt, Verzeichnis unvollständig",
+        "schluessel": "11222"
+      }
+    },
+    {
+      "iban": "SM14U0606709800000000270100",
+      "land": "SM",
+      "zweck": "echter ABI-Code, BIC von GLEIF",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "06067",
+        "name": "CASSA DI RISPARMIO DELLA REPUBBLICA DI SAN MARINO S.P.A.",
+        "bic": "CSSMSMSMXXX"
+      }
+    },
+    {
+      "iban": "SM86U0322509800000000270100",
+      "land": "SM",
+      "zweck": "offizielles Beispiel der Registry, ABI-Code fehlt im lückenhaften Verzeichnis",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "unbekannt, Verzeichnis unvollständig",
+        "schluessel": "03225"
+      }
     }
   ]
 }
