@@ -5,7 +5,7 @@
     "scheitert_an": "erster nicht bestandener Schritt: laenge, pruefziffer, struktur, bank oder null",
     "bank": "nur bei bestandener Formatprüfung: Status im BIC-Verzeichnis (aktiv, entfernt, unbekannt, kein Verzeichnis; „unbekannt, Verzeichnis unvollständig“ bleibt gültig), Schlüssel der Abfrage, Name und BIC"
   },
-  "stand_bankdaten": "2026-11-28",
+  "stand_bankdaten": "2026-11-29",
   "hinweis": "Die Formatprüfung (laenge, pruefziffer, struktur) testet web/pruefung.test.mjs gegen diese Datei. Die Angaben unter bank hängen vom Stand des BIC-Verzeichnisses ab und werden nicht automatisch geprüft.",
   "ibans": [
     {
@@ -437,6 +437,106 @@
       "bank": {
         "status": "unbekannt, Verzeichnis unvollständig",
         "schluessel": "AAAA"
+      }
+    },
+    {
+      "iban": "BG86STSA96611020345678",
+      "land": "BG",
+      "zweck": "echte Bankleitzahl, Bankdaten abgeleitet",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "STSA",
+        "name": "DSK Bank AD",
+        "bic": "STSABGSFXXX"
+      }
+    },
+    {
+      "iban": "GR1601101250000000012300695",
+      "land": "GR",
+      "zweck": "offizielles Beispiel der Registry, Bankdaten abgeleitet",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "011",
+        "name": "National Bank of Greece, S.A.",
+        "bic": "ETHNGRAAXXX"
+      }
+    },
+    {
+      "iban": "IE29AIBK93115212345678",
+      "land": "IE",
+      "zweck": "offizielles Beispiel der Registry, Bankdaten abgeleitet",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "AIBK",
+        "name": "Allied Irish Banks, Public Limited Company",
+        "bic": "AIBKIE2DXXX"
+      }
+    },
+    {
+      "iban": "IE38PTSB93115212345678",
+      "land": "IE",
+      "zweck": "Bankleitzahl, die im lückenhaften Verzeichnis fehlt",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "unbekannt, Verzeichnis unvollständig",
+        "schluessel": "PTSB"
+      }
+    },
+    {
+      "iban": "MT34VALL011000012345MTLCAST001S",
+      "land": "MT",
+      "zweck": "echte Bankleitzahl, Bankdaten abgeleitet",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "VALL",
+        "name": "Bank of Valletta plc",
+        "bic": "VALLMTMTXXX"
+      }
+    },
+    {
+      "iban": "PT60003301231234567890154",
+      "land": "PT",
+      "zweck": "echte Bankleitzahl, Bankdaten abgeleitet",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "0033",
+        "name": "BANCO COMERCIAL PORTUGUÊS, SA",
+        "bic": "BCOMPTPLXXX"
+      }
+    },
+    {
+      "iban": "CY17002001280000001200527600",
+      "land": "CY",
+      "zweck": "offizielles Beispiel der Registry",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "002",
+        "name": "BANK OF CYPRUS PUBLIC COMPANY LIMITED",
+        "bic": "BCYPCY2N"
+      }
+    },
+    {
+      "iban": "CY19007001280000001200527600",
+      "land": "CY",
+      "zweck": "Bankleitzahl, die im vollständigen Verzeichnis fehlt",
+      "erwartet": "ungültig",
+      "scheitert_an": "bank",
+      "bank": {
+        "status": "unbekannt",
+        "schluessel": "007"
       }
     }
   ]

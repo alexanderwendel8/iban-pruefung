@@ -10,11 +10,16 @@ const SCHLUESSEL = {
   HU: (iban) => iban.slice(4, 12),
 };
 
-// Länder, deren Verzeichnis bekanntermaßen Lücken hat: Eine fehlende Bankleitzahl
-// macht die IBAN dort nicht ungültig. Niederlande: aus EZB-Listen und GLEIF abgeleitet,
-// rund 90 von 100 Codes. Rumänien: nur Teilnehmer am Zahlungssystem ReGIS, reine
-// Zahlungsinstitute fehlen. Meldet die API-Übersicht selbst `vollstaendig`, gilt das.
-const UNVOLLSTAENDIG = new Set(["NL", "RO"]);
+// Länder, deren Verzeichnis als vollständig gilt (amtliche Liste der Stelle, die die
+// Codes vergibt oder das Register führt). Nur dort macht eine fehlende Bankleitzahl die
+// IBAN ungültig. Alle anderen Länder – abgeleitete Daten wie NL, IE, MT, BG, GR, PT, nur
+// Clearing-Teilnehmer wie RO, und jedes Land, das neu dazukommt – gelten als lückenhaft:
+// Eine fehlende Bankleitzahl bleibt dort gültig, mit Hinweis. So lehnt ein neues Land
+// nie echte IBANs ab, bevor es hier geprüft und eingetragen ist.
+// Meldet die API-Übersicht selbst `vollstaendig`, gilt das.
+const VOLLSTAENDIG = new Set([
+  "AT", "DE", "CH", "LI", "IT", "CZ", "SK", "HU", "SI", "BE", "ES", "FR", "PL", "LV", "LT", "EE", "HR", "CY",
+]);
 
 /** Schlüssel, unter dem das Verzeichnis die Bank einer (formal gültigen) IBAN führt. */
 export function bankschluessel(iban, bankleitzahl) {
@@ -83,7 +88,7 @@ export function bankverzeichnis(holen = (url) => fetch(url)) {
       ]);
       if (bank) return { status: "gefunden", bank, quelle: q };
       const unvollstaendig =
-        typeof eintrag.vollstaendig === "boolean" ? !eintrag.vollstaendig : UNVOLLSTAENDIG.has(land);
+        typeof eintrag.vollstaendig === "boolean" ? !eintrag.vollstaendig : !VOLLSTAENDIG.has(land);
       return { status: "unbekannt", quelle: q, unvollstaendig };
     },
   };
