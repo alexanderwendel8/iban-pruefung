@@ -61,5 +61,7 @@ dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, mono
 .ladefehler { color: var(--fehler); }
 footer a { color: inherit; }
 footer p { margin: 0 0 .6rem; }
+footer summary { cursor: pointer; width: fit-content; padding: .2rem 0; margin-bottom: .5rem; }
+footer summary:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
 footer { color: var(--leise); font-size: .85rem; padding-top: 2rem; padding-bottom: 2rem; }
 @media (max-width: 30rem) { dl { grid-template-columns: 1fr; } dd { margin-bottom: .3rem; } }
