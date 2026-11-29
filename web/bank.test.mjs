@@ -31,6 +31,7 @@ const INDEX = {
     laender: {
       AT: { name: "Österreich", quelle: "Oesterreichische Nationalbank", anzahl: 875 },
       IT: { name: "Italien", quelle: "Banca d'Italia", anzahl: 2196 },
+      NL: { name: "Niederlande", quelle: "EZB", anzahl: 89 },
     },
   },
 };
@@ -63,11 +64,29 @@ test("gefundene Bank kommt mit Quellenangabe und wird nur einmal geladen", async
 test("unbekannte Bankleitzahl und Land ohne Verzeichnis", async () => {
   const { holen, aufrufe } = netz({ ...INDEX, ...LAENDER });
   const { suche } = bankverzeichnis(holen);
-  assert.deepEqual(await suche("AT", "19043"), { status: "unbekannt", quelle: Q_AT });
-  assert.deepEqual(await suche("NL", "ABNA"), { status: "kein_verzeichnis" });
+  assert.deepEqual(await suche("AT", "19043"), { status: "unbekannt", quelle: Q_AT, unvollstaendig: false });
+  assert.deepEqual(await suche("GB", "NWBK"), { status: "kein_verzeichnis" });
   // für Länder ohne Verzeichnis geht keine Bankleitzahl ins Netz
-  assert.ok(!aufrufe.some((a) => a.includes("NL")));
+  assert.ok(!aufrufe.some((a) => a.includes("GB")));
   assert.equal((await suche("IT", "03069")).quelle.bic_hinweis, "SWIFT © 2026.");
+});
+
+test("lückenhaftes Verzeichnis: fehlende Bankleitzahl macht die IBAN nicht ungültig", async () => {
+  const { suche } = bankverzeichnis(netz({ ...INDEX, ...LAENDER }).holen);
+  const ergebnis = await suche("NL", "ASNB");
+  assert.equal(ergebnis.unvollstaendig, true);
+  const schritt = bankschritt(ergebnis, "Niederlande", "ASNB");
+  assert.equal(schritt.status, "entfaellt");
+  assert.match(schritt.meldung, /unvollständig, die IBAN wird deshalb nicht abgelehnt/);
+  assert.deepEqual(bankzeilen(ergebnis), [["Bank", "nicht im Bankverzeichnis gefunden (Verzeichnis unvollständig)"]]);
+
+  // meldet die API-Übersicht die Vollständigkeit selbst, gilt ihre Angabe
+  const index = structuredClone(INDEX);
+  index["/api/v1/index.json"].laender.NL.vollstaendig = true;
+  index["/api/v1/index.json"].laender.AT.vollstaendig = false;
+  const api = bankverzeichnis(netz({ ...index, ...LAENDER }).holen);
+  assert.equal((await api.suche("NL", "ASNB")).unvollstaendig, false);
+  assert.equal((await api.suche("AT", "19043")).unvollstaendig, true);
 });
 
 test("ohne Länderdatei bleibt der Name der Quelle aus der Übersicht", async () => {
@@ -79,7 +98,7 @@ test("ohne Länderdatei bleibt der Name der Quelle aus der Übersicht", async ()
 
 test("geführte Länder", async () => {
   const { holen } = netz(INDEX);
-  assert.deepEqual([...(await bankverzeichnis(holen).laender())], [["AT", "Österreich"], ["IT", "Italien"]]);
+  assert.deepEqual([...(await bankverzeichnis(holen).laender())], [["AT", "Österreich"], ["IT", "Italien"], ["NL", "Niederlande"]]);
 });
 
 test("nach einem Netzfehler wird beim nächsten Mal neu geladen", async () => {
@@ -114,6 +133,10 @@ test("Anzeigezeilen", () => {
 
   // ohne BIC (z. B. Zweigstellen in Spanien), mit Einheit (Polen) und Hinweisen (Deutschland)
   const bank = { ...ERSTE, bic: null, bezeichnung: "1 Oddział w Warszawie", loeschung_angekuendigt: true, nachfolge_bankleitzahl: "10010010" };
+  assert.deepEqual(bankzeilen({ status: "gefunden", bank: { ...ERSTE, abgeleitet: true } }).at(-1), [
+    "Hinweis",
+    "Bankdaten nicht aus amtlicher Liste, sondern abgeleitet",
+  ]);
   assert.deepEqual(bankzeilen({ status: "gefunden", bank }), [
     ["Bank", ERSTE.name],
     ["Einheit", "1 Oddział w Warszawie"],

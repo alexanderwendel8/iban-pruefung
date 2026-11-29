@@ -10,6 +10,12 @@ const SCHLUESSEL = {
   HU: (iban) => iban.slice(4, 12),
 };
 
+// Länder, deren Verzeichnis bekanntermaßen Lücken hat: Eine fehlende Bankleitzahl
+// macht die IBAN dort nicht ungültig. Niederlande: aus EZB-Listen und GLEIF abgeleitet,
+// rund 90 von 100 Codes. Rumänien: nur Teilnehmer am Zahlungssystem ReGIS, reine
+// Zahlungsinstitute fehlen. Meldet die API-Übersicht selbst `vollstaendig`, gilt das.
+const UNVOLLSTAENDIG = new Set(["NL", "RO"]);
+
 /** Schlüssel, unter dem das Verzeichnis die Bank einer (formal gültigen) IBAN führt. */
 export function bankschluessel(iban, bankleitzahl) {
   return SCHLUESSEL[iban.slice(0, 2)]?.(iban) ?? bankleitzahl;
@@ -20,7 +26,8 @@ export function bankschluessel(iban, bankleitzahl) {
  *
  * `suche(land, schluessel)` liefert
  *   { status: "gefunden", bank, quelle } – Datensatz der API
- *   { status: "unbekannt", quelle }      – Land wird geführt, Bankleitzahl nicht
+ *   { status: "unbekannt", quelle, unvollstaendig } – Land wird geführt, Bankleitzahl nicht;
+ *                                          `unvollstaendig`, wenn das Verzeichnis des Landes Lücken hat
  *   { status: "kein_verzeichnis" }       – für das Land gibt es keine Bankdaten
  * und wirft, wenn das Verzeichnis nicht erreichbar ist. `quelle` ist die
  * Pflicht-Quellenangabe des Landes: { name, hinweis, url, bedingungen, lizenz, bic_hinweis }.
@@ -68,12 +75,16 @@ export function bankverzeichnis(holen = (url) => fetch(url)) {
     },
     async suche(land, schluessel) {
       // Nur Länder abfragen, die das Verzeichnis führt
-      if (!Object.hasOwn(await uebersicht(), land)) return { status: "kein_verzeichnis" };
+      const eintrag = (await uebersicht())[land];
+      if (!eintrag) return { status: "kein_verzeichnis" };
       const [bank, q] = await Promise.all([
         json(`${BASIS}/${land}/${encodeURIComponent(schluessel)}.json`),
         quelle(land),
       ]);
-      return bank ? { status: "gefunden", bank, quelle: q } : { status: "unbekannt", quelle: q };
+      if (bank) return { status: "gefunden", bank, quelle: q };
+      const unvollstaendig =
+        typeof eintrag.vollstaendig === "boolean" ? !eintrag.vollstaendig : UNVOLLSTAENDIG.has(land);
+      return { status: "unbekannt", quelle: q, unvollstaendig };
     },
   };
 }
@@ -83,7 +94,10 @@ const datum = (iso) => iso.split("-").reverse().join(".");
 /** Anzeigezeilen [Name, Wert] zu einem Ergebnis von `suche`. */
 export function bankzeilen(ergebnis) {
   if (ergebnis.status === "kein_verzeichnis") return [];
-  if (ergebnis.status === "unbekannt") return [["Bank", "nicht im Bankverzeichnis gefunden"]];
+  if (ergebnis.status === "unbekannt") {
+    const luecken = ergebnis.unvollstaendig ? " (Verzeichnis unvollständig)" : "";
+    return [["Bank", `nicht im Bankverzeichnis gefunden${luecken}`]];
+  }
   const { bank } = ergebnis;
   const entfernt =
     bank.status === "entfernt"
@@ -93,6 +107,7 @@ export function bankzeilen(ergebnis) {
   // Polen und Ungarn führen je Filiale einen Eintrag; die Bezeichnung nennt die Einheit
   const einheit = bank.bezeichnung && bank.bezeichnung !== bank.name ? bank.bezeichnung : null;
   const hinweise = [
+    bank.abgeleitet ? "Bankdaten nicht aus amtlicher Liste, sondern abgeleitet" : null,
     bank.loeschung_angekuendigt ? "Löschung der Bankleitzahl ist angekündigt" : null,
     bank.nachfolge_bankleitzahl ? `Nachfolge-Bankleitzahl ${bank.nachfolge_bankleitzahl}` : null,
   ].filter(Boolean);
@@ -117,7 +132,7 @@ const KOPF = {
  *   null                 – Schritt noch nicht erreicht
  *   "laeuft"             – Abfrage unterwegs
  *   "nicht_erreichbar"   – Verzeichnis nicht erreichbar
- * Status: ok | fehler | offen | laeuft | entfaellt (kein Verzeichnis) | unklar.
+ * Status: ok | fehler | offen | laeuft | entfaellt (kein oder lückenhaftes Verzeichnis) | unklar.
  */
 export function bankschritt(ergebnis, land, bankleitzahl) {
   const schritt = (status, meldung = "", details = []) => ({ ...KOPF, status, meldung, details });
@@ -128,6 +143,13 @@ export function bankschritt(ergebnis, land, bankleitzahl) {
   }
   if (ergebnis.status === "kein_verzeichnis") {
     return schritt("entfaellt", `Für ${land} liegt kein Bankverzeichnis vor, die Bank wird nicht geprüft.`);
+  }
+  if (ergebnis.status === "unbekannt" && ergebnis.unvollstaendig) {
+    return schritt(
+      "entfaellt",
+      `Die Bankleitzahl ${bankleitzahl} steht nicht im Bankverzeichnis für ${land}. Das Verzeichnis ist dort unvollständig, die IBAN wird deshalb nicht abgelehnt.`,
+      [["Bankleitzahl", bankleitzahl]],
+    );
   }
   if (ergebnis.status === "unbekannt") {
     return schritt("fehler", `Die Bankleitzahl ${bankleitzahl} steht nicht im Bankverzeichnis für ${land}.`, [
