@@ -13,7 +13,8 @@ const SCHLUESSEL = {
 // Länder, deren Verzeichnis als vollständig gilt (amtliche Liste der Stelle, die die
 // Codes vergibt oder das Register führt). Nur dort macht eine fehlende Bankleitzahl die
 // IBAN ungültig. Alle anderen Länder – abgeleitete Daten wie NL, IE, MT, BG, GR, PT, nur
-// Clearing-Teilnehmer wie RO, und jedes Land, das neu dazukommt – gelten als lückenhaft:
+// Clearing-Teilnehmer wie RO, MC (Filialen französischer Banken nutzen französische Codes),
+// SM (von Hand gepflegte Liste) und jedes Land, das neu dazukommt – gelten als lückenhaft:
 // Eine fehlende Bankleitzahl bleibt dort gültig, mit Hinweis. So lehnt ein neues Land
 // nie echte IBANs ab, bevor es hier geprüft und eingetragen ist.
 // Meldet die API-Übersicht selbst `vollstaendig`, gilt das.
