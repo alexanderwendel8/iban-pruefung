@@ -89,6 +89,14 @@ test("lückenhaftes Verzeichnis: fehlende Bankleitzahl macht die IBAN nicht ung�
   assert.equal((await api.suche("AT", "19043")).unvollstaendig, true);
 });
 
+test("ein Land, das hier nicht als vollständig eingetragen ist, lehnt nichts ab", async () => {
+  const index = structuredClone(INDEX);
+  index["/api/v1/index.json"].laender.XX = { name: "Neuland", quelle: "?", anzahl: 1 };
+  const { suche } = bankverzeichnis(netz(index).holen);
+  assert.equal((await suche("XX", "0001")).unvollstaendig, true);
+  assert.equal((await suche("IT", "99999")).unvollstaendig, false);
+});
+
 test("ohne Länderdatei bleibt der Name der Quelle aus der Übersicht", async () => {
   const { holen } = netz({ ...INDEX, "/api/v1/AT/20111.json": ERSTE });
   const { quelle } = await bankverzeichnis(holen).suche("AT", "20111");
