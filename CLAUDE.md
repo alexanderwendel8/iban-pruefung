@@ -11,7 +11,7 @@ Grundlage für alle Arbeiten an der IBAN-Prüfung:
 
 Weboberfläche (statisch, für GitHub Pages aus dem Repo-Wurzelverzeichnis, ohne Build):
 
-- `index.html`, `web/app.js`, `web/style.css` – Oberfläche; lädt `spec/iban-registry.json` zur Laufzeit. Die Fußzeile ist wie im BIC-Verzeichnis aufgebaut (Band „Quellen und rechtliche Hinweise“, darunter die Projektzeile); dort steht auch die Pflicht-Quellenangabe zu den angezeigten Bankdaten.
+- `index.html`, `web/app.js`, `web/style.css` – Oberfläche; lädt `spec/iban-registry.json` zur Laufzeit. Äußere Breite wie im BIC-Verzeichnis (1100px, Menü, Inhalt und Fußzeile bündig; Eingabe und Ergebnis bleiben 40rem schmal). Die Fußzeile ist wie im BIC-Verzeichnis aufgebaut (Band „Quellen und rechtliche Hinweise“, darunter die Projektzeile); dort steht auch die Pflicht-Quellenangabe zu den angezeigten Bankdaten.
 - `web/favicon.svg` – Favicon (blaues Feld mit Haken, im Stil des BIC-Verzeichnisses).
 - `web/menue.js` – Menü ganz oben. Inhalt (`EINTRAEGE`) und Aussehen (`AUSSEHEN`) stehen nur in dieser Datei; sie bringt ihr eigenes CSS mit und lässt sich auch von anderen Seiten einbinden. Menü nicht in `index.html` oder `style.css` ändern.
 - `web/pruefung.js` – Prüflogik ohne DOM. Die Prüfung läuft als Liste `SCHRITTE` der Reihe nach; ein neuer Prüfschritt ist ein weiterer Eintrag dort, die Oberfläche zeigt ihn automatisch an.
