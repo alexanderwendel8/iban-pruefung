@@ -1,8 +1,9 @@
 name: Prüfen
 
 # Läuft bei jedem Pull Request:
-# 1. Regel: README.md (Deutsch) und README.en.md (Englisch) werden immer gemeinsam geändert.
-#    Ändert ein Pull Request nur eine der beiden Dateien, schlägt die Prüfung fehl.
+# 1. Regel: README und Änderungsprotokoll gibt es auf Deutsch (README.md, CHANGELOG.md) und
+#    Englisch (README.en.md, CHANGELOG.en.md); beide Fassungen werden immer gemeinsam geändert.
+#    Ändert ein Pull Request nur eine Datei eines Paars, schlägt die Prüfung fehl.
 # 2. Alle Tests unter web/, darunter web/readme.test.mjs (gleicher Aufbau, gleiche Linkziele
 #    und Code-Stellen in beiden Fassungen).
 
@@ -20,17 +21,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Beide README-Fassungen geändert?
+      - name: Beide Sprachfassungen geändert?
         if: github.event_name == 'pull_request'
         run: |
           geaendert=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD")
-          de=$(echo "$geaendert" | grep -cx 'README.md' || true)
-          en=$(echo "$geaendert" | grep -cx 'README.en.md' || true)
-          if [ "$de" != "$en" ]; then
-            echo "::error::README.md und README.en.md müssen gemeinsam geändert werden (geändert: README.md=$de, README.en.md=$en)."
-            exit 1
-          fi
-          echo "Beide Fassungen geändert oder keine."
+          fehler=0
+          for name in README CHANGELOG; do
+            de=$(echo "$geaendert" | grep -cx "$name.md" || true)
+            en=$(echo "$geaendert" | grep -cx "$name.en.md" || true)
+            if [ "$de" != "$en" ]; then
+              echo "::error::$name.md und $name.en.md müssen gemeinsam geändert werden (geändert: $name.md=$de, $name.en.md=$en)."
+              fehler=1
+            fi
+          done
+          [ "$fehler" = 0 ] && echo "Je Paar beide Fassungen geändert oder keine."
+          exit $fehler
       - uses: actions/setup-node@v4
         with:
           node-version: 22
