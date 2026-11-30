@@ -119,7 +119,9 @@ export function bankzeilen(ergebnis) {
     bank.status === "entfernt"
       ? ` (${bank.entfernt_am ? `seit ${datum(bank.entfernt_am)} ` : ""}nicht mehr im Verzeichnis)`
       : "";
+  // Adresse zweizeilig: Straße, darunter PLZ und Ort; je nach Quelle fehlt die Straße oder alles
   const ort = [bank.adresse?.plz, bank.adresse?.ort].filter(Boolean).join(" ");
+  const adresse = [bank.adresse?.strasse, ort].filter(Boolean).join("\n");
   // Polen und Ungarn führen je Filiale einen Eintrag; die Bezeichnung nennt die Einheit
   const einheit = bank.bezeichnung && bank.bezeichnung !== bank.name ? bank.bezeichnung : null;
   const hinweise = [
@@ -130,8 +132,8 @@ export function bankzeilen(ergebnis) {
   return [
     ["Bank", `${bank.name}${entfernt}`],
     ["Einheit", einheit],
+    ["Adresse", adresse || null], // direkt unter dem Namen, der BIC folgt danach
     ["BIC", bank.bic ?? "im Verzeichnis nicht hinterlegt"],
-    ["Ort", ort || null],
     ["Hinweis", hinweise.join("; ") || null],
   ].filter(([, wert]) => wert);
 }

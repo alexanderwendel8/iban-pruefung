@@ -141,8 +141,8 @@ test("Schlüssel im Verzeichnis: Bankleitzahl, in Ungarn der achtstellige Filial
 test("Anzeigezeilen", () => {
   assert.deepEqual(bankzeilen({ status: "gefunden", bank: ERSTE }), [
     ["Bank", ERSTE.name],
+    ["Adresse", "Am Belvedere 1\n1100 Wien"],
     ["BIC", "GIBAATWWXXX"],
-    ["Ort", "1100 Wien"],
   ]);
   assert.deepEqual(bankzeilen({ status: "unbekannt" }), [["Bank", "nicht im Bankverzeichnis gefunden"]]);
   assert.deepEqual(bankzeilen({ status: "kein_verzeichnis" }), []);
@@ -153,6 +153,10 @@ test("Anzeigezeilen", () => {
     ["BIC", "GIBAATWWXXX"],
   ]);
 
+  // ohne Straße (z. B. Deutschland) bleibt die Adresse einzeilig
+  const ohneStrasse = { ...ERSTE, adresse: { plz: "50447", ort: "Köln" } };
+  assert.deepEqual(bankzeilen({ status: "gefunden", bank: ohneStrasse })[1], ["Adresse", "50447 Köln"]);
+
   // ohne BIC (z. B. Zweigstellen in Spanien), mit Einheit (Polen) und Hinweisen (Deutschland)
   const bank = { ...ERSTE, bic: null, bezeichnung: "1 Oddział w Warszawie", loeschung_angekuendigt: true, nachfolge_bankleitzahl: "10010010" };
   assert.deepEqual(bankzeilen({ status: "gefunden", bank: { ...ERSTE, abgeleitet: true } }).at(-1), [
@@ -162,8 +166,8 @@ test("Anzeigezeilen", () => {
   assert.deepEqual(bankzeilen({ status: "gefunden", bank }), [
     ["Bank", ERSTE.name],
     ["Einheit", "1 Oddział w Warszawie"],
+    ["Adresse", "Am Belvedere 1\n1100 Wien"],
     ["BIC", "im Verzeichnis nicht hinterlegt"],
-    ["Ort", "1100 Wien"],
     ["Hinweis", "Löschung der Bankleitzahl ist angekündigt; Nachfolge-Bankleitzahl 10010010"],
   ]);
 });
