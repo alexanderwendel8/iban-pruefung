@@ -163,7 +163,8 @@ try {
     .quellen()
     .then((quellen) => {
       const verweis = (text, url) => Object.assign(element("a", "", text), { href: url });
-      document.getElementById("quellen").append(
+      // vor dem Eintrag zu den Flaggen einfügen, damit er am Ende der Liste bleibt
+      document.getElementById("quelle-flaggen").before(
         ...quellen.map((q) => {
           const li = element("li");
           li.append(verweis(q.name, q.url));
