@@ -10,8 +10,13 @@
   <script src="web/menue.js" data-aktiv="iban-pruefung" defer></script>
 </head>
 <body>
+  <header class="seitenkopf">
+    <div class="innen">
+      <h1><img class="zeichen" src="web/favicon.svg" width="28" height="28" alt="">IBAN-Prüfung</h1>
+      <p class="unterzeile">Prüft eine IBAN Schritt für Schritt: Länge, Prüfziffer, Struktur und Bank</p>
+    </div>
+  </header>
   <main>
-    <h1><img class="zeichen" src="web/favicon.svg" width="28" height="28" alt="">IBAN-Prüfung</h1>
     <label for="iban">IBAN</label>
     <input id="iban" type="text" inputmode="text" autocomplete="off" autocapitalize="characters"
            spellcheck="false" placeholder="DE89 3704 0044 0532 0130 00" aria-describedby="ergebnis">
