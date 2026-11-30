@@ -15,4 +15,4 @@ Tests: `node --test web/*.test.mjs` and `python3 scripts/build_registry.py`.
 
 GitHub Pages: under Settings → Pages choose “Deploy from a branch”, folder `/ (root)`.
 
-This README exists in German (`README.md`) and English (`README.en.md`). Both are always changed together.
+This README exists in German (`README.md`) and English (`README.en.md`). Both are always changed together; if they differ, the German version applies. The check `.github/workflows/pruefen.yml` fails a pull request if only one of them was changed or their structure differs.
