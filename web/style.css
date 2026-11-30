@@ -57,6 +57,7 @@ input:focus-visible { outline: 2px solid var(--akzent); outline-offset: 1px; }
 .meldung { margin: .5rem 0 0; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: .15rem 1rem; margin: .6rem 0 0; font-size: .9rem; }
 dt { color: var(--leise); }
+.flagge { width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgb(0 0 0 / .12); object-fit: cover; vertical-align: -2px; margin-right: .5rem; }
 dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 .ladefehler { color: var(--fehler); }
 .erklaerungen { color: var(--leise); font-size: .85rem; margin-top: 2rem; }
