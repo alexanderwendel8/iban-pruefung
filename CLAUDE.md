@@ -11,8 +11,14 @@ Grundlage für alle Arbeiten an der IBAN-Prüfung:
 
 README in zwei Sprachen:
 
-- `README.md` (Deutsch) und `README.en.md` (Englisch) müssen immer gleichzeitig gepflegt werden: Jede Änderung an einer der beiden wird im selben Commit in der anderen nachgezogen, mit gleichem Aufbau, gleichen Links und gleichen Code-Stellen. Nie nur eine Fassung ändern. Bei Abweichungen gilt die deutsche Fassung. In der englischen Fassung bleiben Code, URLs, Pfade und Dateinamen unverändert. `web/readme.test.mjs` prüft den Gleichlauf des Aufbaus; die Übersetzung selbst muss von Hand stimmen.
-- `.github/workflows/pruefen.yml` läuft bei jedem Pull Request: Er schlägt fehl, wenn nur eine der beiden READMEs geändert wurde, und führt alle Tests unter `web/` aus.
+- `README.md` (Deutsch) und `README.en.md` (Englisch) müssen immer gleichzeitig gepflegt werden: Jede Änderung an einer der beiden wird im selben Commit in der anderen nachgezogen, mit gleichem Aufbau, gleichen Links und gleichen Code-Stellen. Nie nur eine Fassung ändern. Bei Abweichungen gilt die deutsche Fassung. In der englischen Fassung bleiben Code, URLs, Pfade und Dateinamen unverändert. `web/readme.test.mjs` prüft den Gleichlauf des Aufbaus (für README und Änderungsprotokoll); die Übersetzung selbst muss von Hand stimmen.
+- `.github/workflows/pruefen.yml` läuft bei jedem Pull Request: Er schlägt fehl, wenn von README oder Änderungsprotokoll nur eine Sprachfassung geändert wurde, und führt alle Tests unter `web/` aus.
+
+Änderungsprotokoll:
+
+- `CHANGELOG.md` (Deutsch) und `CHANGELOG.en.md` (Englisch), verlinkt in der Fußzeile der Seite. **Jede Änderung, die in einen Pull Request geht, bekommt dort einen Eintrag, im selben Pull Request und in beiden Fassungen.** Für die Fassungen gilt dieselbe Regel wie bei der README (gemeinsam ändern, gleicher Aufbau, Deutsch hat Vorrang).
+- Aufbau: je Tag eine Überschrift (`## 30. November 2026` bzw. `## 30 November 2026`), neueste zuerst; darunter je Änderung ein Punkt in verständlicher Sprache, was sich für Nutzer der Seite ändert, am Ende die Nummer des Pull Requests als Link. Neue Einträge kommen oben in den Abschnitt des Tages; gibt es den Tag noch nicht, einen neuen Abschnitt ganz oben anlegen. Reine Fehlerkorrekturen an noch nicht veröffentlichten Änderungen brauchen keinen eigenen Eintrag.
+- Die Nummer des Pull Requests steht erst nach dem Anlegen fest: Eintrag mit der erwarteten Nummer schreiben, nach dem Anlegen prüfen und bei Abweichung korrigieren.
 
 Weboberfläche (statisch, für GitHub Pages aus dem Repo-Wurzelverzeichnis, ohne Build):
 
