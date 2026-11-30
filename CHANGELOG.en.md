@@ -8,6 +8,7 @@ This changelog exists in German (`CHANGELOG.md`) and English (`CHANGELOG.en.md`)
 
 ## 30 November 2026
 
+- Bank check for four more countries of the BIC directory: Luxembourg and Norway with a complete directory (an unknown bank code invalidates the IBAN), Andorra and Vatican City with a note when the bank code is unknown. ([#25](https://github.com/alexanderwendel8/iban-pruefung/pull/25))
 - The footer link to the changelog is now labelled “Changelog”. ([#24](https://github.com/alexanderwendel8/iban-pruefung/pull/24))
 - Changelog added in German and English and linked in the footer. ([#23](https://github.com/alexanderwendel8/iban-pruefung/pull/23))
 - Bank details: the address is shown on two lines directly below the bank name, followed by the BIC. ([#22](https://github.com/alexanderwendel8/iban-pruefung/pull/22))
