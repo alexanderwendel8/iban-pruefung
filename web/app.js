@@ -143,6 +143,20 @@ try {
       document.getElementById("banklaender").textContent = new Intl.ListFormat("de").format(namen);
     })
     .catch(() => {});
+  verzeichnis
+    .quellen()
+    .then((quellen) => {
+      const verweis = (text, url) => Object.assign(element("a", "", text), { href: url });
+      document.getElementById("quellen").append(
+        ...quellen.map((q) => {
+          const li = element("li");
+          li.append(verweis(q.name, q.url));
+          if (q.bedingungen) li.append(" · ", verweis("Bedingungen", q.bedingungen));
+          return li;
+        }),
+      );
+    })
+    .catch(() => {});
 } catch (fehler) {
   const hinweis = document.getElementById("ladefehler");
   hinweis.textContent = `Die Länderformate konnten nicht geladen werden (${fehler.message}).`;

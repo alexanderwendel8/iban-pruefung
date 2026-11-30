@@ -12,7 +12,7 @@
   ];
 
   const AUSSEHEN = {
-    breite: "40rem", // größte Breite des Inhalts, wie der Seiteninhalt darunter
+    breite: "1100px", // größte Breite des Inhalts, wie auf beiden Seiten
     hoehe: "3rem",
     schrift: '600 .95rem/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     abstand: "1.5rem", // zwischen den Einträgen
@@ -29,7 +29,7 @@
     .menue { ${farben(AUSSEHEN.hell)} background: var(--menue-bg); border-bottom: 1px solid var(--menue-rand); }
     @media (prefers-color-scheme: dark) { .menue { ${farben(AUSSEHEN.dunkel)} } }
     .menue ul {
-      list-style: none; margin: 0 auto; padding: 0 1rem; max-width: ${AUSSEHEN.breite};
+      list-style: none; margin: 0 auto; padding: 0 16px; max-width: ${AUSSEHEN.breite};
       display: flex; flex-wrap: wrap; gap: 0 ${AUSSEHEN.abstand};
     }
     .menue a {

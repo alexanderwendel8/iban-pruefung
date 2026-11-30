@@ -76,6 +76,16 @@ export function bankverzeichnis(holen = (url) => fetch(url)) {
   }
 
   return {
+    /** Alle Quellen des Verzeichnisses für die Fußzeile: [{ name, url, bedingungen }], je Quelle einmal. */
+    async quellen() {
+      const laender = (await json(`${SEITE}/laender.json`)) ?? {};
+      const jeUrl = new Map(Object.values(laender).map((l) => [l.quelle.url, l.quelle]));
+      return [...jeUrl.values()].map((q) => ({
+        name: q.name.split(" – ")[0],
+        url: q.url,
+        bedingungen: q.bedingungen && q.bedingungen !== q.url ? q.bedingungen : null,
+      }));
+    },
     async laender() {
       return new Map(Object.entries(await uebersicht()).map(([code, l]) => [code, l.name ?? code]));
     },

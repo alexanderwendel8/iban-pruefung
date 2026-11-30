@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IBAN-Prüfung</title>
   <meta name="description" content="Prüft eine IBAN Schritt für Schritt: Länge, Prüfziffer, Struktur, Bank.">
+  <link rel="icon" href="web/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="web/style.css">
   <script src="web/menue.js" data-aktiv="iban-pruefung" defer></script>
 </head>
@@ -17,22 +18,47 @@
     <p id="ergebnis" class="ergebnis" role="status" aria-live="polite"></p>
 
     <dl id="angaben" class="angaben" hidden></dl>
-    <p id="quelle" class="quelle" hidden></p>
 
     <label class="schalter"><input id="details" type="checkbox"> Details anzeigen</label>
     <ol id="schritte" class="schritte" hidden></ol>
     <p id="ladefehler" class="ladefehler" hidden></p>
-  </main>
-  <footer>
-    <details>
-    <summary>Erklärungen</summary>
-    <p>Die IBAN wird Schritt für Schritt in deinem Browser geprüft. Für einige Länder wird zusätzlich die Bank im <a href="https://alexanderwendel8.github.io/bic-verzeichnis/">BIC-Verzeichnis</a> nachgeschlagen: <span id="banklaender">Länderliste nicht geladen</span>. Dafür werden nur Land und Bankleitzahl übertragen.</p>
-    <p>
-    Formate aus der SWIFT IBAN Registry (<span id="anzahl">–</span> Länder).
-    Die Quelle der Bankdaten steht jeweils beim Ergebnis.
-    Die Prüfung sagt nichts darüber, ob das Konto existiert.
-    </p>
+
+    <details class="erklaerungen">
+      <summary>Erklärungen</summary>
+      <p>Die IBAN wird Schritt für Schritt in deinem Browser geprüft. Für einige Länder wird zusätzlich die Bank im <a href="https://alexanderwendel8.github.io/bic-verzeichnis/">BIC-Verzeichnis</a> nachgeschlagen: <span id="banklaender">Länderliste nicht geladen</span>. Dafür werden nur Land und Bankleitzahl übertragen.</p>
     </details>
+  </main>
+  <footer class="fuss">
+    <section class="rechtliches" aria-labelledby="rechtliches-titel">
+      <div class="innen">
+        <h2 id="rechtliches-titel">Quellen und rechtliche Hinweise</h2>
+        <div class="rechtliches-raster">
+          <div class="block">
+            <h3>Quelle der angezeigten Daten</h3>
+            <p class="herkunft">IBAN-Formate: <a href="https://www.swift.com/standards/data-standards/iban-international-bank-account-number">SWIFT IBAN Registry</a> (<span id="anzahl">–</span> Länder).</p>
+            <p id="quelle" class="herkunft" hidden></p>
+          </div>
+          <div class="block">
+            <h3>Verwendung und Haftung</h3>
+            <p>Alle Angaben stammen aus den genannten Quellen und werden ohne Gewähr weitergegeben. Die Prüfung sagt
+              nichts darüber, ob ein Konto existiert. Die Bankdaten kommen aus dem
+              <a href="https://alexanderwendel8.github.io/bic-verzeichnis/">BIC-Verzeichnis</a> – Wortlaut und
+              Bedingungen je Quelle in dessen
+              <a href="https://github.com/alexanderwendel8/bic-verzeichnis#quellen-und-lizenzen">README</a>.</p>
+          </div>
+          <div class="block block-breit">
+            <h3>Alle Quellen</h3>
+            <ul id="quellen" class="quellenliste">
+              <li><a href="https://www.swift.com/standards/data-standards/iban-international-bank-account-number">SWIFT IBAN Registry</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="innen fuss-links">
+      Ein Projekt von <strong>Alexander Wendel</strong>
+      · <a href="https://github.com/alexanderwendel8/iban-pruefung#readme">README</a>
+    </div>
   </footer>
   <script type="module" src="web/app.js"></script>
 </body>
