@@ -8,6 +8,7 @@ Dieses Protokoll gibt es auf Deutsch (`CHANGELOG.md`) und Englisch (`CHANGELOG.e
 
 ## 30. November 2026
 
+- Der Link zum Änderungsprotokoll in der Fußzeile heißt jetzt „Changelog“. ([#24](https://github.com/alexanderwendel8/iban-pruefung/pull/24))
 - Änderungsprotokoll auf Deutsch und Englisch angelegt und in der Fußzeile verlinkt. ([#23](https://github.com/alexanderwendel8/iban-pruefung/pull/23))
 - Bankangaben: Die Adresse steht zweizeilig direkt unter dem Banknamen, der BIC folgt danach. ([#22](https://github.com/alexanderwendel8/iban-pruefung/pull/22))
 - Vorschaubild und Angaben für die Vorschau beim Teilen des Links. ([#21](https://github.com/alexanderwendel8/iban-pruefung/pull/21))
