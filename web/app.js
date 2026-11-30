@@ -1,5 +1,6 @@
 import { bankschluessel, bankschritt, bankverzeichnis, bankzeilen } from "./bank.js";
 import { papierform, pruefeIban } from "./pruefung.js";
+import { ladeMitWiederholung } from "./wiederholen.js";
 
 const verzeichnis = bankverzeichnis();
 
@@ -150,30 +151,25 @@ try {
   eingabe.addEventListener("input", () => zeige(registry));
   details.addEventListener("change", () => zeige(registry));
   zeige(registry);
-  // Länderliste des Bankverzeichnisses vorab laden: für den Hinweis unten,
-  // und damit die erste Prüfung nicht darauf wartet
-  verzeichnis
-    .laender()
-    .then((laender) => {
-      const namen = [...laender.values()].sort((x, y) => x.localeCompare(y, "de"));
-      document.getElementById("banklaender").textContent = new Intl.ListFormat("de").format(namen);
-    })
-    .catch(() => {});
-  verzeichnis
-    .quellen()
-    .then((quellen) => {
-      const verweis = (text, url) => Object.assign(element("a", "", text), { href: url });
-      // vor dem Eintrag zu den Flaggen einfügen, damit er am Ende der Liste bleibt
-      document.getElementById("quelle-flaggen").before(
-        ...quellen.map((q) => {
-          const li = element("li");
-          li.append(verweis(q.name, q.url));
-          if (q.bedingungen) li.append(" · ", verweis("Bedingungen", q.bedingungen));
-          return li;
-        }),
-      );
-    })
-    .catch(() => {});
+  // Länderliste und Quellen des Bankverzeichnisses für den Hinweis unten und die Fußzeile.
+  // Schlägt der Abruf fehl, wird er mit wachsender Pause wiederholt; die Prüfung selbst
+  // wartet darauf nicht. Der frühe Abruf wärmt zugleich den Zwischenspeicher für sie.
+  ladeMitWiederholung(verzeichnis.laender, (laender) => {
+    const namen = [...laender.values()].sort((x, y) => x.localeCompare(y, "de"));
+    document.getElementById("banklaender").textContent = new Intl.ListFormat("de").format(namen);
+  });
+  ladeMitWiederholung(verzeichnis.quellen, (quellen) => {
+    const verweis = (text, url) => Object.assign(element("a", "", text), { href: url });
+    // vor dem Eintrag zu den Flaggen einfügen, damit er am Ende der Liste bleibt
+    document.getElementById("quelle-flaggen").before(
+      ...quellen.map((q) => {
+        const li = element("li");
+        li.append(verweis(q.name, q.url));
+        if (q.bedingungen) li.append(" · ", verweis("Bedingungen", q.bedingungen));
+        return li;
+      }),
+    );
+  });
 } catch (fehler) {
   const hinweis = document.getElementById("ladefehler");
   hinweis.textContent = `Die Länderformate konnten nicht geladen werden (${fehler.message}).`;

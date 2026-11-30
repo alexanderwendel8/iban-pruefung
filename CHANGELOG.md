@@ -8,6 +8,7 @@ Dieses Protokoll gibt es auf Deutsch (`CHANGELOG.md`) und Englisch (`CHANGELOG.e
 
 ## 30. November 2026
 
+- Länderliste unter „Erklärungen“ und Quellenliste in der Fußzeile werden nachgeladen, wenn der erste Abruf beim BIC-Verzeichnis fehlschlägt. ([#26](https://github.com/alexanderwendel8/iban-pruefung/pull/26))
 - Bankprüfung für vier weitere Länder des BIC-Verzeichnisses: Luxemburg und Norwegen mit vollständigem Verzeichnis (eine unbekannte Bankleitzahl macht die IBAN ungültig), Andorra und Vatikanstadt mit Hinweis bei unbekannter Bankleitzahl. ([#25](https://github.com/alexanderwendel8/iban-pruefung/pull/25))
 - Der Link zum Änderungsprotokoll in der Fußzeile heißt jetzt „Changelog“. ([#24](https://github.com/alexanderwendel8/iban-pruefung/pull/24))
 - Änderungsprotokoll auf Deutsch und Englisch angelegt und in der Fußzeile verlinkt. ([#23](https://github.com/alexanderwendel8/iban-pruefung/pull/23))
