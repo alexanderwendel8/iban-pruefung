@@ -9,6 +9,10 @@ Grundlage für alle Arbeiten an der IBAN-Prüfung:
 - `spec/sources/iban-registry.txt` – Originaldatei der SWIFT IBAN Registry (Windows-1252, nicht umkodieren oder von Hand ändern).
 - `python3 scripts/build_registry.py` – erzeugt beide JSON-Dateien aus der Originaldatei und prüft die Testvektoren (nur Standardbibliothek). JSON-Dateien nicht von Hand ändern, außer `invalid` in den Testvektoren.
 
+README in zwei Sprachen:
+
+- `README.md` (Deutsch) und `README.en.md` (Englisch) müssen immer gleichzeitig gepflegt werden: Jede Änderung an einer der beiden wird im selben Commit in der anderen nachgezogen, mit gleichem Aufbau, gleichen Links und gleichen Code-Stellen. Nie nur eine Fassung ändern. `web/readme.test.mjs` prüft den Gleichlauf des Aufbaus; die Übersetzung selbst muss von Hand stimmen.
+
 Weboberfläche (statisch, für GitHub Pages aus dem Repo-Wurzelverzeichnis, ohne Build):
 
 - `index.html`, `web/app.js`, `web/style.css` – Oberfläche; lädt `spec/iban-registry.json` zur Laufzeit. Äußere Breite wie im BIC-Verzeichnis (1100px, Menü, Inhalt und Fußzeile bündig; Eingabe und Ergebnis bleiben 40rem schmal). Die Fußzeile ist wie im BIC-Verzeichnis aufgebaut (Band „Quellen und rechtliche Hinweise“, darunter die Projektzeile); dort steht auch die Pflicht-Quellenangabe zu den angezeigten Bankdaten.

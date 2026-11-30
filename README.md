@@ -1,6 +1,8 @@
 # iban-pruefung
 
-Prüft IBANs nach ISO 13616 Schritt für Schritt, als statische Seite für GitHub Pages.
+Deutsch · [English](README.en.md)
+
+Prüft IBANs nach ISO 13616 Schritt für Schritt, als statische Seite für GitHub Pages: <https://alexanderwendel8.github.io/iban-pruefung/>
 
 - [Weboberfläche](index.html) – Schritte bisher: Länge, Prüfziffer, Struktur, Bank (für die Länder des [BIC-Verzeichnisses](https://github.com/alexanderwendel8/bic-verzeichnis))
 - [IBAN-Spezifikation](docs/iban-spezifikation.md)
@@ -12,3 +14,5 @@ Lokal starten: `python3 -m http.server`, dann <http://localhost:8000>.
 Tests: `node --test web/*.test.mjs` und `python3 scripts/build_registry.py`.
 
 GitHub Pages: unter Settings → Pages „Deploy from a branch“ wählen, Ordner `/ (root)`.
+
+Diese README gibt es auf Deutsch (`README.md`) und Englisch (`README.en.md`). Beide werden immer gemeinsam geändert.
