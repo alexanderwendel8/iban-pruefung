@@ -104,6 +104,20 @@ test("ohne Länderdatei bleibt der Name der Quelle aus der Übersicht", async ()
   assert.equal(quelle.url, SEITE);
 });
 
+test("Quellen für die Fußzeile: je Quelle einmal, Name ohne Zusatz", async () => {
+  const seiten = {
+    "/laender.json": {
+      CH: { quelle: { name: "SIX – Bank Master", url: "https://six.example/", bedingungen: "https://six.example/b" } },
+      LI: { quelle: { name: "SIX – Bank Master", url: "https://six.example/", bedingungen: "https://six.example/b" } },
+      CZ: { quelle: { name: "ČNB – Číselník", url: "https://cnb.example/", bedingungen: "https://cnb.example/" } },
+    },
+  };
+  assert.deepEqual(await bankverzeichnis(netz(seiten).holen).quellen(), [
+    { name: "SIX", url: "https://six.example/", bedingungen: "https://six.example/b" },
+    { name: "ČNB", url: "https://cnb.example/", bedingungen: null },
+  ]);
+});
+
 test("geführte Länder", async () => {
   const { holen } = netz(INDEX);
   assert.deepEqual([...(await bankverzeichnis(holen).laender())], [["AT", "Österreich"], ["IT", "Italien"], ["NL", "Niederlande"]]);
