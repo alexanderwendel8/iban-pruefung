@@ -8,6 +8,7 @@ This changelog exists in German (`CHANGELOG.md`) and English (`CHANGELOG.en.md`)
 
 ## 30 November 2026
 
+- The footer link to the changelog is now labelled “Changelog”. ([#24](https://github.com/alexanderwendel8/iban-pruefung/pull/24))
 - Changelog added in German and English and linked in the footer. ([#23](https://github.com/alexanderwendel8/iban-pruefung/pull/23))
 - Bank details: the address is shown on two lines directly below the bank name, followed by the BIC. ([#22](https://github.com/alexanderwendel8/iban-pruefung/pull/22))
 - Preview image and metadata for the preview shown when the link is shared. ([#21](https://github.com/alexanderwendel8/iban-pruefung/pull/21))
