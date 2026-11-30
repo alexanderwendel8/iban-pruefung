@@ -15,4 +15,4 @@ Tests: `node --test web/*.test.mjs` und `python3 scripts/build_registry.py`.
 
 GitHub Pages: unter Settings → Pages „Deploy from a branch“ wählen, Ordner `/ (root)`.
 
-Diese README gibt es auf Deutsch (`README.md`) und Englisch (`README.en.md`). Beide werden immer gemeinsam geändert.
+Diese README gibt es auf Deutsch (`README.md`) und Englisch (`README.en.md`). Beide werden immer gemeinsam geändert; bei Abweichungen gilt die deutsche Fassung. Die Prüfung `.github/workflows/pruefen.yml` schlägt im Pull Request fehl, wenn nur eine der beiden geändert wurde oder ihr Aufbau abweicht.

@@ -11,7 +11,8 @@ Grundlage für alle Arbeiten an der IBAN-Prüfung:
 
 README in zwei Sprachen:
 
-- `README.md` (Deutsch) und `README.en.md` (Englisch) müssen immer gleichzeitig gepflegt werden: Jede Änderung an einer der beiden wird im selben Commit in der anderen nachgezogen, mit gleichem Aufbau, gleichen Links und gleichen Code-Stellen. Nie nur eine Fassung ändern. `web/readme.test.mjs` prüft den Gleichlauf des Aufbaus; die Übersetzung selbst muss von Hand stimmen.
+- `README.md` (Deutsch) und `README.en.md` (Englisch) müssen immer gleichzeitig gepflegt werden: Jede Änderung an einer der beiden wird im selben Commit in der anderen nachgezogen, mit gleichem Aufbau, gleichen Links und gleichen Code-Stellen. Nie nur eine Fassung ändern. Bei Abweichungen gilt die deutsche Fassung. In der englischen Fassung bleiben Code, URLs, Pfade und Dateinamen unverändert. `web/readme.test.mjs` prüft den Gleichlauf des Aufbaus; die Übersetzung selbst muss von Hand stimmen.
+- `.github/workflows/pruefen.yml` läuft bei jedem Pull Request: Er schlägt fehl, wenn nur eine der beiden READMEs geändert wurde, und führt alle Tests unter `web/` aus.
 
 Weboberfläche (statisch, für GitHub Pages aus dem Repo-Wurzelverzeichnis, ohne Build):
 
