@@ -18,9 +18,10 @@ body {
 /* Äußere Breite wie im BIC-Verzeichnis (1100px); Eingabe und Ergebnis bleiben schmal und lesbar */
 main { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 main > * { max-width: 40rem; }
-main { padding-top: 2.5rem; }
-h1 { font-size: 1.75rem; margin: 0 0 1.5rem; display: flex; align-items: center; gap: .65rem; }
-.zeichen { flex: none; width: 2rem; height: 2rem; }
+main { padding-top: 22px; } /* Abstand zum Menü wie im BIC-Verzeichnis */
+/* Überschrift mit Zeichen: Größe, Lage und Abstände wie im BIC-Verzeichnis */
+h1 { font-size: 1.5rem; letter-spacing: -.01em; margin: 0 0 1.25rem; display: flex; align-items: center; gap: 10px; }
+.zeichen { flex: none; width: 28px; height: 28px; }
 label { display: block; font-weight: 600; margin-bottom: .35rem; }
 input[type="text"] {
   width: 100%; padding: .8rem .9rem; border: 1px solid var(--rand); border-radius: .5rem;
