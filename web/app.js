@@ -39,6 +39,21 @@ function gesamt(pruefung, schritte) {
   return ["ok", `${papierform(pruefung.iban)} hat alle Prüfschritte bestanden.`];
 }
 
+/** Flagge zum Ländercode aus web/flaggen/ (flag-icons, MIT); fehlt die Datei, bleibt das Land ohne Flagge. */
+function flagge(code) {
+  const bild = element("img", "flagge");
+  Object.assign(bild, { src: `web/flaggen/${code.toLowerCase()}.svg`, width: 20, height: 15, alt: "" });
+  bild.addEventListener("error", () => bild.remove());
+  return bild;
+}
+
+/** Zelle einer Angabenliste; die Zeile „Land“ bekommt die Flagge vorangestellt. */
+function wertzelle(name, wert, code) {
+  const dd = element("dd", "", wert);
+  if (name === "Land" && /^[A-Z]{2}$/.test(code)) dd.prepend(flagge(code));
+  return dd;
+}
+
 /** Pflicht-Quellenangabe zu den angezeigten Bankdaten; `mitBic`, wenn ein BIC gezeigt wird. */
 function zeigeQuelle(q, mitBic) {
   quelle.hidden = !q;
@@ -57,6 +72,7 @@ function zeigeQuelle(q, mitBic) {
 /** Zeichnet Ergebnis, Angaben und Schritte. `bank` ist das Ergebnis der Bankabfrage oder ein Zustand. */
 function zeichne(pruefung, bank) {
   const a = pruefung.angaben;
+  const code = pruefung.iban.slice(0, 2);
   const schluessel = a ? bankschluessel(pruefung.iban, a.bankleitzahl) : null;
   const schritte = [...pruefung.schritte, bankschritt(bank, a?.land, schluessel)];
   const [status, text] = gesamt(pruefung, schritte);
@@ -78,7 +94,7 @@ function zeichne(pruefung, bank) {
       ...bankzeilen(bank),
     ].filter(([, wert]) => wert !== null);
     angaben.replaceChildren(
-      ...zeilen.flatMap(([name, wert]) => [element("dt", "", name), element("dd", "", wert)]),
+      ...zeilen.flatMap(([name, wert]) => [element("dt", "", name), wertzelle(name, wert, code)]),
     );
   }
 
@@ -98,7 +114,7 @@ function zeichne(pruefung, bank) {
       if (schritt.details.length) {
         const dl = element("dl");
         for (const [name, wert] of schritt.details) {
-          dl.append(element("dt", "", name), element("dd", "", wert));
+          dl.append(element("dt", "", name), wertzelle(name, wert, code));
         }
         li.append(dl);
       }
