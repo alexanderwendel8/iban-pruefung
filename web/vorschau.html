@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- Vorlage für das Vorschaubild web/vorschau.png (1200 × 630 Pixel), das Dienste beim Teilen
+     des Links anzeigen. Alles Wichtige steht in den mittleren 630 Pixeln, weil manche Dienste
+     das Bild quadratisch beschneiden. Nach einer Änderung neu erzeugen:
+     node scripts/vorschau_erzeugen.mjs -->
+<html lang="de"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Vorlage Vorschaubild</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; background: #f6f7f9; color: #16202b; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .zeichen { width: 132px; height: 132px; }
+  h1 { margin-top: 30px; font-size: 80px; letter-spacing: -.02em; line-height: 1; }
+  .unter { margin-top: 18px; font-size: 30px; color: #5b6875; }
+  .feld { margin-top: 36px; background: #fff; border: 2px solid #d5dbe2; border-radius: 14px; padding: 15px 22px; font: 28px/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: .03em; display: flex; align-items: center; gap: 14px; }
+  .feld svg { width: 30px; height: 30px; flex: none; }
+  .schritte { margin-top: 26px; display: flex; gap: 12px; }
+  .schritte span { font-size: 24px; font-weight: 600; color: #17703f; background: #e5f4ea; border-radius: 999px; padding: 7px 20px; }
+</style></head>
+<body>
+  <svg class="zeichen" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1f5fbf"/><path d="M8.5 16.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h1>IBAN-Prüfung</h1>
+  <p class="unter">Prüft eine IBAN Schritt für Schritt</p>
+  <div class="feld">DE89 3704 0044 0532 0130 00<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#17703f"/><path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="schritte"><span>Länge</span><span>Prüfziffer</span><span>Struktur</span><span>Bank</span></div>
+</body></html>
