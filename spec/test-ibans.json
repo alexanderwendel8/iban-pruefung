@@ -5,7 +5,7 @@
     "scheitert_an": "erster nicht bestandener Schritt: laenge, pruefziffer, struktur, bank oder null",
     "bank": "nur bei bestandener Formatprüfung: Status im BIC-Verzeichnis (aktiv, entfernt, unbekannt, kein Verzeichnis; „unbekannt, Verzeichnis unvollständig“ bleibt gültig), Schlüssel der Abfrage, Name und BIC"
   },
-  "stand_bankdaten": "2026-11-30",
+  "stand_bankdaten": "2026-12-02",
   "hinweis": "Die Formatprüfung (laenge, pruefziffer, struktur) testet web/pruefung.test.mjs gegen diese Datei. Die Angaben unter bank hängen vom Stand des BIC-Verzeichnisses ab und werden nicht automatisch geprüft.",
   "ibans": [
     {
@@ -683,6 +683,54 @@
         "schluessel": "001",
         "name": "Istituto per le Opere di Religione (IOR)",
         "bic": "IOPRVAVXXXX"
+      }
+    },
+    {
+      "iban": "MD24AG000225100013104168",
+      "land": "MD",
+      "zweck": "offizielles Beispiel der Registry",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "AG",
+        "name": "BC \"MAIB\" S.A.",
+        "bic": "AGRNMD2X"
+      }
+    },
+    {
+      "iban": "MD65TR000225100013104168",
+      "land": "MD",
+      "zweck": "Kennung, die im Verzeichnis fehlt (nur Banken geführt)",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "unbekannt, Verzeichnis unvollständig",
+        "schluessel": "TR"
+      }
+    },
+    {
+      "iban": "ME61510000012345678951",
+      "land": "ME",
+      "zweck": "echte Bankleitzahl",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "510",
+        "name": "OTP banka AD",
+        "bic": "CKBCMEPG"
+      }
+    },
+    {
+      "iban": "ME25505000012345678951",
+      "land": "ME",
+      "zweck": "offizielles Beispiel der Registry, Bankleitzahl fehlt im Verzeichnis (nur Banken geführt)",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "unbekannt, Verzeichnis unvollständig",
+        "schluessel": "505"
       }
     }
   ]

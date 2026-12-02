@@ -6,6 +6,10 @@ Alle Änderungen an der [IBAN-Prüfung](https://alexanderwendel8.github.io/iban-
 
 Dieses Protokoll gibt es auf Deutsch (`CHANGELOG.md`) und Englisch (`CHANGELOG.en.md`). Beide werden immer gemeinsam geändert; bei Abweichungen gilt die deutsche Fassung.
 
+## 2. Dezember 2026
+
+- Bankprüfung für Moldau und Montenegro: Die Bank wird angezeigt; eine unbekannte Bankleitzahl bleibt gültig, mit Hinweis, weil die Verzeichnisse nur Banken führen. ([#27](https://github.com/alexanderwendel8/iban-pruefung/pull/27))
+
 ## 30. November 2026
 
 - Länderliste unter „Erklärungen“ und Quellenliste in der Fußzeile werden nachgeladen, wenn der erste Abruf beim BIC-Verzeichnis fehlschlägt. ([#26](https://github.com/alexanderwendel8/iban-pruefung/pull/26))

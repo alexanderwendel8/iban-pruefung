@@ -6,6 +6,10 @@ All changes to the [IBAN check](https://alexanderwendel8.github.io/iban-pruefung
 
 This changelog exists in German (`CHANGELOG.md`) and English (`CHANGELOG.en.md`). Both are always changed together; if they differ, the German version applies.
 
+## 2 December 2026
+
+- Bank check for Moldova and Montenegro: the bank is shown; an unknown bank code stays valid, with a note, because the directories only list banks. ([#27](https://github.com/alexanderwendel8/iban-pruefung/pull/27))
+
 ## 30 November 2026
 
 - The country list under “Erklärungen” and the source list in the footer are reloaded if the first request to the BIC directory fails. ([#26](https://github.com/alexanderwendel8/iban-pruefung/pull/26))
