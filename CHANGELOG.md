@@ -6,6 +6,10 @@ Alle Änderungen an der [IBAN-Prüfung](https://alexanderwendel8.github.io/iban-
 
 Dieses Protokoll gibt es auf Deutsch (`CHANGELOG.md`) und Englisch (`CHANGELOG.en.md`). Beide werden immer gemeinsam geändert; bei Abweichungen gilt die deutsche Fassung.
 
+## 3. Dezember 2026
+
+- Bankprüfung für die Ukraine: Die Bank wird mit ukrainischem und englischem Namen angezeigt; eine unbekannte Bankleitzahl macht die IBAN ungültig. ([#28](https://github.com/alexanderwendel8/iban-pruefung/pull/28))
+
 ## 2. Dezember 2026
 
 - Bankprüfung für Moldau und Montenegro: Die Bank wird angezeigt; eine unbekannte Bankleitzahl bleibt gültig, mit Hinweis, weil die Verzeichnisse nur Banken führen. ([#27](https://github.com/alexanderwendel8/iban-pruefung/pull/27))

@@ -5,7 +5,7 @@
     "scheitert_an": "erster nicht bestandener Schritt: laenge, pruefziffer, struktur, bank oder null",
     "bank": "nur bei bestandener Formatprüfung: Status im BIC-Verzeichnis (aktiv, entfernt, unbekannt, kein Verzeichnis; „unbekannt, Verzeichnis unvollständig“ bleibt gültig), Schlüssel der Abfrage, Name und BIC"
   },
-  "stand_bankdaten": "2026-12-02",
+  "stand_bankdaten": "2026-12-03",
   "hinweis": "Die Formatprüfung (laenge, pruefziffer, struktur) testet web/pruefung.test.mjs gegen diese Datei. Die Angaben unter bank hängen vom Stand des BIC-Verzeichnisses ab und werden nicht automatisch geprüft.",
   "ibans": [
     {
@@ -731,6 +731,56 @@
       "bank": {
         "status": "unbekannt, Verzeichnis unvollständig",
         "schluessel": "505"
+      }
+    },
+    {
+      "iban": "UA213223130000026007233566001",
+      "land": "UA",
+      "zweck": "offizielles Beispiel der Registry",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "322313",
+        "name": "АТ \"Укрексімбанк\"",
+        "bic": "EXBSUAUXXXX"
+      }
+    },
+    {
+      "iban": "UA743052990000026007233566001",
+      "land": "UA",
+      "zweck": "echte Bankleitzahl, BIC von GLEIF",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "305299",
+        "name": "АТ КБ \"ПриватБанк\"",
+        "bic": "PBANUA2XXXX"
+      }
+    },
+    {
+      "iban": "UA938201720000026007233566001",
+      "land": "UA",
+      "zweck": "Staatskasse, ohne BIC im Verzeichnis",
+      "erwartet": "gültig",
+      "scheitert_an": null,
+      "bank": {
+        "status": "aktiv",
+        "schluessel": "820172",
+        "name": "Державна казначейська служба України, м.Київ",
+        "bic": null
+      }
+    },
+    {
+      "iban": "UA963007110000026007233566001",
+      "land": "UA",
+      "zweck": "frühere Bankleitzahl, die im vollständigen Verzeichnis fehlt",
+      "erwartet": "ungültig",
+      "scheitert_an": "bank",
+      "bank": {
+        "status": "unbekannt",
+        "schluessel": "300711"
       }
     }
   ]

@@ -21,7 +21,7 @@ const SCHLUESSEL = {
 // Meldet die API-Übersicht selbst `vollstaendig`, gilt das.
 const VOLLSTAENDIG = new Set([
   "AT", "DE", "CH", "LI", "IT", "CZ", "SK", "HU", "SI", "BE", "ES", "FR", "PL", "LV", "LT", "EE", "HR", "CY",
-  "LU", "NO",
+  "LU", "NO", "UA",
 ]);
 
 /** Schlüssel, unter dem das Verzeichnis die Bank einer (formal gültigen) IBAN führt. */
@@ -124,6 +124,8 @@ export function bankzeilen(ergebnis) {
   // Adresse zweizeilig: Straße, darunter PLZ und Ort; je nach Quelle fehlt die Straße oder alles
   const ort = [bank.adresse?.plz, bank.adresse?.ort].filter(Boolean).join(" ");
   const adresse = [bank.adresse?.strasse, ort].filter(Boolean).join("\n");
+  // Ukraine: Name in kyrillischer Schrift, dazu die englische Fassung der Quelle
+  const lateinisch = bank.name_englisch && bank.name_englisch !== bank.name ? ` (${bank.name_englisch})` : "";
   // Polen und Ungarn führen je Filiale einen Eintrag; die Bezeichnung nennt die Einheit
   const einheit = bank.bezeichnung && bank.bezeichnung !== bank.name ? bank.bezeichnung : null;
   const hinweise = [
@@ -132,7 +134,7 @@ export function bankzeilen(ergebnis) {
     bank.nachfolge_bankleitzahl ? `Nachfolge-Bankleitzahl ${bank.nachfolge_bankleitzahl}` : null,
   ].filter(Boolean);
   return [
-    ["Bank", `${bank.name}${entfernt}`],
+    ["Bank", `${bank.name}${lateinisch}${entfernt}`],
     ["Einheit", einheit],
     ["Adresse", adresse || null], // direkt unter dem Namen, der BIC folgt danach
     ["BIC", bank.bic ?? "im Verzeichnis nicht hinterlegt"],

@@ -153,6 +153,10 @@ test("Anzeigezeilen", () => {
     ["BIC", "GIBAATWWXXX"],
   ]);
 
+  // mit englischem Namen (Ukraine)
+  const ua = { ...ERSTE, name: 'АТ КБ "ПриватБанк"', name_englisch: 'JSC CB "PrivatBank"', adresse: undefined };
+  assert.deepEqual(bankzeilen({ status: "gefunden", bank: ua })[0], ["Bank", 'АТ КБ "ПриватБанк" (JSC CB "PrivatBank")']);
+
   // ohne Straße (z. B. Deutschland) bleibt die Adresse einzeilig
   const ohneStrasse = { ...ERSTE, adresse: { plz: "50447", ort: "Köln" } };
   assert.deepEqual(bankzeilen({ status: "gefunden", bank: ohneStrasse })[1], ["Adresse", "50447 Köln"]);
