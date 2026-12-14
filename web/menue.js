@@ -13,7 +13,7 @@
     {
       id: "iban-pruefung",
       titel: "IBAN-Prüfung",
-      url: "https://alexanderwendel8.github.io/iban-pruefung/",
+      url: "https://iban-pruefung.wendel.co.at/",
       zeichen:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1f5fbf"/>' +
         '<path d="M8.5 16.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -21,7 +21,7 @@
     {
       id: "bic-verzeichnis",
       titel: "BIC-Verzeichnis",
-      url: "https://alexanderwendel8.github.io/bic-verzeichnis/",
+      url: "https://bic-verzeichnis.wendel.co.at/",
       zeichen:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#c8102e"/>' +
         '<path d="M6 13h20v-2L16 5 6 11zM8 15h3v8H8zm6.5 0h3v8h-3zM21 15h3v8h-3zM6 25h20v2H6z" fill="#fff"/></svg>',

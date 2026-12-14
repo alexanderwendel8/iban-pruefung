@@ -1,7 +1,7 @@
 // Bankdaten aus dem BIC-Verzeichnis (https://github.com/alexanderwendel8/bic-verzeichnis).
 // Ohne DOM; `holen` ist austauschbar, damit die Logik ohne Netz testbar ist.
 
-export const SEITE = "https://alexanderwendel8.github.io/bic-verzeichnis";
+export const SEITE = "https://bic-verzeichnis.wendel.co.at";
 export const BASIS = `${SEITE}/api/v1`;
 
 // Länder, deren Verzeichnis nicht nach der Bankkennung der IBAN-Registry geführt wird.
