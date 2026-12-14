@@ -2,9 +2,13 @@ Deutsch · [English](CHANGELOG.en.md)
 
 # Änderungsprotokoll
 
-Alle Änderungen an der [IBAN-Prüfung](https://alexanderwendel8.github.io/iban-pruefung/), nach Datum, die neuesten zuerst. Die Nummern verweisen auf die Pull Requests.
+Alle Änderungen an der [IBAN-Prüfung](https://iban-pruefung.wendel.co.at/), nach Datum, die neuesten zuerst. Die Nummern verweisen auf die Pull Requests.
 
 Dieses Protokoll gibt es auf Deutsch (`CHANGELOG.md`) und Englisch (`CHANGELOG.en.md`). Beide werden immer gemeinsam geändert; bei Abweichungen gilt die deutsche Fassung.
+
+## 14. Dezember 2026
+
+- Die Seite läuft unter der eigenen Domain `iban-pruefung.wendel.co.at`; alle Adressen sind umgestellt. Damit funktioniert die Bankprüfung wieder, die seit dem Umzug der Domains das BIC-Verzeichnis nicht erreicht hat. ([#29](https://github.com/alexanderwendel8/iban-pruefung/pull/29))
 
 ## 3. Dezember 2026
 

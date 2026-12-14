@@ -22,6 +22,8 @@ README in zwei Sprachen:
 
 Weboberfläche (statisch, für GitHub Pages aus dem Repo-Wurzelverzeichnis, ohne Build):
 
+- Adressen: Die Seite läuft unter `https://iban-pruefung.wendel.co.at/` (Datei `CNAME`, nicht löschen oder ändern), das BIC-Verzeichnis unter `https://bic-verzeichnis.wendel.co.at/`. Überall diese Adressen verwenden, nie `alexanderwendel8.github.io`: Die alten Adressen leiten nur um, und Abrufe aus dem Browser (API, `laender.json`) scheitern an der Umleitung.
+
 - `index.html`, `web/app.js`, `web/style.css` – Oberfläche; lädt `spec/iban-registry.json` zur Laufzeit. Äußere Breite wie im BIC-Verzeichnis (1100px, Menü, Inhalt und Fußzeile bündig; Eingabe und Ergebnis bleiben 40rem schmal). Kopfband mit Überschrift und Unterzeile sowie Größe und Abstände der Überschrift ebenfalls wie im BIC-Verzeichnis. Die Fußzeile ist wie im BIC-Verzeichnis aufgebaut (Band „Quellen und rechtliche Hinweise“, darunter die Projektzeile); dort steht auch die Pflicht-Quellenangabe zu den angezeigten Bankdaten.
 - `web/favicon.svg` – Favicon (blaues Feld mit Haken, im Stil des BIC-Verzeichnisses).
 - `web/vorschau.png` – Vorschaubild (1200 × 630), das Dienste beim Teilen des Links zeigen; eingebunden über die Open-Graph-Angaben im Kopf von `index.html` (Adressen dort immer vollständig mit `https://`). Vorlage ist `web/vorschau.html`, neu erzeugen mit `node scripts/vorschau_erzeugen.mjs` (braucht Playwright). Ändern sich Titel, Unterzeile, Zeichen oder Prüfschritte, Vorlage, Bild und Angaben gemeinsam nachziehen.

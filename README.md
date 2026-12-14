@@ -2,7 +2,7 @@
 
 Deutsch · [English](README.en.md)
 
-Prüft IBANs nach ISO 13616 Schritt für Schritt, als statische Seite für GitHub Pages: <https://alexanderwendel8.github.io/iban-pruefung/>
+Prüft IBANs nach ISO 13616 Schritt für Schritt, als statische Seite für GitHub Pages: <https://iban-pruefung.wendel.co.at/>
 
 - [Weboberfläche](index.html) – Schritte bisher: Länge, Prüfziffer, Struktur, Bank (für die Länder des [BIC-Verzeichnisses](https://github.com/alexanderwendel8/bic-verzeichnis))
 - [IBAN-Spezifikation](docs/iban-spezifikation.md)
@@ -14,6 +14,6 @@ Prüft IBANs nach ISO 13616 Schritt für Schritt, als statische Seite für GitHu
 Lokal starten: `python3 -m http.server`, dann <http://localhost:8000>.
 Tests: `node --test web/*.test.mjs` und `python3 scripts/build_registry.py`.
 
-GitHub Pages: unter Settings → Pages „Deploy from a branch“ wählen, Ordner `/ (root)`.
+GitHub Pages: unter Settings → Pages „Deploy from a branch“ wählen, Ordner `/ (root)`. Die eigene Domain steht in der Datei `CNAME`.
 
 Diese README gibt es auf Deutsch (`README.md`) und Englisch (`README.en.md`). Beide werden immer gemeinsam geändert; bei Abweichungen gilt die deutsche Fassung. Dasselbe gilt für das Änderungsprotokoll (`CHANGELOG.md`, `CHANGELOG.en.md`). Die Prüfung `.github/workflows/pruefen.yml` schlägt im Pull Request fehl, wenn nur eine der beiden Fassungen geändert wurde oder ihr Aufbau abweicht.
