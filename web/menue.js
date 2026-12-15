@@ -8,7 +8,8 @@
 (() => {
   // `zeichen` ist das Favicon der jeweiligen Seite als SVG. Es steht hier ausgeschrieben,
   // damit das Menü auf jeder Seite ohne weitere Dateien auskommt; ändert sich ein Favicon
-  // (hier web/favicon.svg, im BIC-Verzeichnis in web/index.html), hier nachziehen.
+  // (hier web/favicon.svg, in der BIC-Prüfung web/favicon.svg, im BIC-Verzeichnis in
+  // web/index.html), hier nachziehen. Jede Seite markiert ihren Eintrag über data-aktiv="<id>".
   const EINTRAEGE = [
     {
       id: "iban-pruefung",
@@ -17,6 +18,16 @@
       zeichen:
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1f5fbf"/>' +
         '<path d="M8.5 16.5l5 5 10-11" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    },
+    {
+      id: "bic-pruefung",
+      titel: "BIC-Prüfung",
+      url: "https://bic-pruefung.wendel.co.at/",
+      zeichen:
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#17703f"/>' +
+        '<path d="M4.5 11.5h16v-1.6l-8-4.9-8 4.9zM6 13h2.6v7H6zm5.2 0h2.6v7h-2.6zm5.2 0H19v7h-2.6zM4.5 21.5h16v1.8h-16z" fill="#fff"/>' +
+        '<circle cx="23" cy="23" r="7" fill="#fff"/>' +
+        '<path d="M19.8 23.2l2.2 2.2 4.2-4.6" fill="none" stroke="#17703f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     },
     {
       id: "bic-verzeichnis",
@@ -29,12 +40,16 @@
   ];
 
   const AUSSEHEN = {
-    breite: "1100px", // größte Breite des Inhalts, wie auf beiden Seiten
+    breite: "1100px", // größte Breite des Inhalts, wie auf allen Seiten
     hoehe: "3rem",
     schrift: '600 .95rem/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     abstand: "1.5rem", // zwischen den Einträgen
     zeichen: "18px", // Kantenlänge der Favicons
     zeichenAbstand: "8px", // zwischen Favicon und Titel
+    // Auf schmalen Bildschirmen rückt alles zusammen, damit die Einträge in einer Zeile bleiben;
+    // auf sehr schmalen entfallen die Favicons.
+    schmal: { bis: "30rem", schriftgroesse: ".8rem", abstand: ".5rem", zeichen: "15px", zeichenAbstand: "4px" },
+    ohneZeichenBis: "22.5rem",
     hell: { hintergrund: "#ffffff", text: "#5b6875", aktiv: "#16202b", markierung: "#1f5fbf", rand: "#d5dbe2" },
     dunkel: { hintergrund: "#1b2129", text: "#9aa7b4", aktiv: "#e8edf2", markierung: "#8ab4f8", rand: "#323b46" },
   };
@@ -60,6 +75,12 @@
     .menue a:hover { color: var(--menue-aktiv); }
     .menue a:focus-visible { outline: 2px solid var(--menue-marke); outline-offset: -2px; }
     .menue a[aria-current="page"] { color: var(--menue-aktiv); border-bottom-color: var(--menue-marke); }
+    @media (max-width: ${AUSSEHEN.schmal.bis}) {
+      .menue ul { gap: 0 ${AUSSEHEN.schmal.abstand}; }
+      .menue a { font-size: ${AUSSEHEN.schmal.schriftgroesse}; gap: ${AUSSEHEN.schmal.zeichenAbstand}; }
+      .menue a img { width: ${AUSSEHEN.schmal.zeichen}; height: ${AUSSEHEN.schmal.zeichen}; }
+    }
+    @media (max-width: ${AUSSEHEN.ohneZeichenBis}) { .menue a img { display: none; } }
   `;
 
   const aktiv = document.currentScript?.dataset.aktiv;

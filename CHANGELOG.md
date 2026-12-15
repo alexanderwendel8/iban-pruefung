@@ -6,6 +6,10 @@ Alle Änderungen an der [IBAN-Prüfung](https://iban-pruefung.wendel.co.at/), na
 
 Dieses Protokoll gibt es auf Deutsch (`CHANGELOG.md`) und Englisch (`CHANGELOG.en.md`). Beide werden immer gemeinsam geändert; bei Abweichungen gilt die deutsche Fassung.
 
+## 15. Dezember 2026
+
+- Das Menü hat einen dritten Eintrag: die BIC-Prüfung unter `bic-pruefung.wendel.co.at`. Auf dem Handy rückt es zusammen und bleibt einzeilig. ([#30](https://github.com/alexanderwendel8/iban-pruefung/pull/30))
+
 ## 14. Dezember 2026
 
 - Die Seite läuft unter der eigenen Domain `iban-pruefung.wendel.co.at`; alle Adressen sind umgestellt. Damit funktioniert die Bankprüfung wieder, die seit dem Umzug der Domains das BIC-Verzeichnis nicht erreicht hat. ([#29](https://github.com/alexanderwendel8/iban-pruefung/pull/29))
