@@ -6,6 +6,10 @@ All changes to the [IBAN check](https://iban-pruefung.wendel.co.at/), by date, n
 
 This changelog exists in German (`CHANGELOG.md`) and English (`CHANGELOG.en.md`). Both are always changed together; if they differ, the German version applies.
 
+## 15 December 2026
+
+- The menu has a third entry: the BIC check at `bic-pruefung.wendel.co.at`. On phones it tightens up and stays on one line. ([#30](https://github.com/alexanderwendel8/iban-pruefung/pull/30))
+
 ## 14 December 2026
 
 - The site now runs on its own domain `iban-pruefung.wendel.co.at`; all addresses have been updated. This restores the bank check, which could not reach the BIC directory since the domains moved. ([#29](https://github.com/alexanderwendel8/iban-pruefung/pull/29))
